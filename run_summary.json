@@ -1,0 +1,67 @@
+{
+  "data_source": "eicu_demo",
+  "pipeline_version": "v3.3_stats",
+  "n_records": 2492,
+  "n_features": 226,
+  "min_coverage_filter": 0.3,
+  "mortality_rate": 0.0851,
+  "n_deaths": 212,
+  "n_hospitals": 186,
+  "events_per_feature": 0.938,
+  "lactate_max_coverage": 0.3331,
+  "cv_auc": {
+    "LogReg": 0.7957,
+    "RandomForest": 0.8566,
+    "XGBoost": 0.8877
+  },
+  "cv_auc_note": "scaling inside CV folds (no leakage); RF/XGB are scale-invariant",
+  "qpso_n_selected": 89,
+  "qpso_nested_auc": 0.835,
+  "qpso_nested_auc_sd": 0.0255,
+  "qpso_nested_outer_folds": 5,
+  "qpso_nested_mean_subset": 73.4,
+  "qpso_naive_auc": 0.85,
+  "qpso_selection_optimism": 0.015,
+  "qpso_stable_core_n": 4,
+  "qpso_note": "nested CV is the unbiased figure; naive select-then-CV is reported only to quantify selection optimism",
+  "brier_before": 0.0586,
+  "brier_after": 0.0556,
+  "heldout_auc": 0.8412,
+  "heldout_auc_delong_ci": [
+    0.7792,
+    0.9032
+  ],
+  "heldout_auc_boot_ci": [
+    0.7747,
+    0.8984
+  ],
+  "calib_slope_before": 0.6696,
+  "calib_intercept_before": -0.6551,
+  "calib_slope_after": 1.1993,
+  "calib_intercept_after": 0.3444,
+  "average_precision": 0.5335,
+  "prevalence_test": 0.0856,
+  "dca_max_net_benefit": 0.0763,
+  "dca_best_threshold": 0.01,
+  "causal_confounders": [
+    "age",
+    "BUN_last",
+    "creatinine_last",
+    "pH_last",
+    "WBC x 1000_last",
+    "FiO2_last",
+    "bicarbonate_last"
+  ],
+  "causal_effect_adjusted": 0.0696,
+  "causal_ci": [
+    0.0208,
+    0.1121
+  ],
+  "causal_unadjusted": 0.1275,
+  "causal_note": "adjusted ASSOCIATION (lactate is a marker, not an intervention; 33% informative coverage) -- exploratory, not an ATE",
+  "deployed_model_auc": 0.8286,
+  "federated_evaluable": false,
+  "federated_n_sites": 0,
+  "federated_auc": null,
+  "federated_note": "architecture only on eICU demo (~13 stays/site); evaluate on credentialed full eICU-CRD"
+}
